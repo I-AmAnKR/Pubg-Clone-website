@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PUBG: BATTLEGROUNDS – Land, Loot, Survive! Play free on Steam, Epic Games, PlayStation and Xbox.">
+    <title>PUBG: BATTLEGROUNDS</title>
+    <link rel="icon" href="website logo.png" type="image/png">
+    <link rel="stylesheet" href="Style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/efc246ce45.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ===== SIDEBAR BACKDROP ===== -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<!-- ===== LEFT SIDEBAR NAV ===== -->
+<nav class="sidebar-nav" id="sidebarNav" aria-label="Sidebar navigation">
+
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <img src="pubg logo head.png" alt="PUBG Logo" class="sidebar-logo">
+        <button class="sidebar-close" id="closeNav" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Nav Links with sub items -->
+    <div class="sidebar-links">
+        <div class="sidebar-item">
+            <button class="sidebar-link" onclick="toggleSidebarSub(this)">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>GAME INFO</span>
+                <i class="fa-solid fa-chevron-down sidebar-arrow"></i>
+            </button>
+            <div class="sidebar-sub">
+                <a href="#">Overview</a>
+                <a href="#">Maps</a>
+                <a href="#">Weapons</a>
+                <a href="#">Vehicles</a>
+                <a href="#">Labs</a>
+                <a href="#">Battlegrounds Plus</a>
+                <a href="#">PUBG Universe</a>
+            </div>
+        </div>
+
+        <div class="sidebar-item">
+            <button class="sidebar-link" onclick="toggleSidebarSub(this)">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>NEWS</span>
+                <i class="fa-solid fa-chevron-down sidebar-arrow"></i>
+            </button>
+            <div class="sidebar-sub">
+                <a href="#">Event News</a>
+                <a href="#">Redeem Code</a>
+                <a href="#">8th Anniversary</a>
+                <a href="#">April Fool's Event</a>
+            </div>
+        </div>
+
+        <div class="sidebar-item">
+            <a href="#" class="sidebar-link sidebar-link-plain">
+                <i class="fa-solid fa-photo-film"></i>
+                <span>MEDIA</span>
+            </a>
+        </div>
+
+        <div class="sidebar-item">
+            <a href="#" class="sidebar-link sidebar-link-plain">
+                <i class="fa-solid fa-users"></i>
+                <span>COMMUNITY</span>
+            </a>
+        </div>
+
+        <div class="sidebar-item">
+            <button class="sidebar-link" onclick="toggleSidebarSub(this)">
+                <i class="fa-solid fa-headset"></i>
+                <span>SUPPORT</span>
+                <i class="fa-solid fa-chevron-down sidebar-arrow"></i>
+            </button>
+            <div class="sidebar-sub">
+                <a href="#">Steam</a>
+                <a href="#">Epic Games</a>
+                <a href="#">Xbox</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <div class="sidebar-social">
+            <a href="https://twitter.com/PUBG" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.youtube.com/@AMDSVloggerboys" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/aman_._kr/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <button class="sidebar-playnow">PLAY NOW</button>
+    </div>
+
+</nav>
+
+<!-- ===== HEADER 1 ===== -->
+<header class="first">
+    <div class="left">
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+
+    </div>
+
+    <div class="mid">
+        <a href="#">
+            <img src="pubg logo head.png" alt="PUBG Battlegrounds Logo">
+        </a>
+    </div>
+
+    <div class="rightnav">
+        <div class="global">
+            <i class="fa-solid fa-globe"></i>
+            <select class="firstoption" aria-label="Language">
+                <option value="en">ENGLISH (GLOBAL)</option>
+                <option value="asia">ENGLISH (ASIA)</option>
+                <option value="es">SPANISH</option>
+                <option value="fr">FRENCH</option>
+            </select>
+        </div>
+        <div class="globalmid">|</div>
+        <div class="login">
+            <a href="#" aria-label="Login">
+                <i class="fa-solid fa-user" id="user"></i>
+                <p class="login-text">Login</p>
+            </a>
+        </div>
+        <div class="PlayNow">
+            <button class="playnow" type="button">PLAY NOW</button>
+        </div>
+    </div>
+</header>
+
+<!-- ===== HEADER 2 – MAIN NAV ===== -->
+<header class="second" role="navigation" aria-label="Main navigation">
+    <div class="nav-item">
+        <span class="nav-link">GAME INFO <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></span>
+        <div class="dropdown">
+            <a href="#">Overview</a>
+            <a href="#">Maps</a>
+            <a href="#">Weapons</a>
+            <a href="#">Vehicles</a>
+            <a href="#">Labs</a>
+            <a href="#">Battlegrounds Plus</a>
+            <a href="#">PUBG Universe</a>
+        </div>
+    </div>
+    <div class="nav-item">
+        <span class="nav-link">NEWS <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></span>
+        <div class="dropdown">
+            <a href="#">Event News</a>
+            <a href="#">Use Redeem Code</a>
+            <a href="#">8th Anniversary</a>
+            <a href="#">April Fool's Event</a>
+        </div>
+    </div>
+    <div class="nav-item">
+        <span class="nav-link">MEDIA</span>
+    </div>
+    <div class="nav-item">
+        <span class="nav-link">COMMUNITY</span>
+    </div>
+    <div class="nav-item">
+        <span class="nav-link">SUPPORT <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></span>
+        <div class="dropdown">
+            <a href="#">Steam</a>
+            <a href="#">Epic Games</a>
+            <a href="#">Xbox</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main>
+
+    <!-- HERO -->
+    <section class="inner" aria-label="Hero section">
+        <img class="hero-bg" src="main img.jpg" alt="PUBG Battlegrounds hero background">
+        <div class="hero-overlay"></div>
+
+        <div class="text1">
+            <h1>PUBG: BATTLEGROUNDS</h1>
+            <p>LAND, LOOT, SURVIVE!</p>
+            <p>Play PUBG: BATTLEGROUNDS for free.</p>
+        </div>
+
+        <div class="button">
+            <a href="https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/" target="_blank" rel="noopener">
+                <button type="button" class="text_button">
+                    <i class="fa-brands fa-steam"></i> Steam
+                </button>
+            </a>
+            <a href="https://store.epicgames.com/en-US/p/pubg" target="_blank" rel="noopener">
+                <button type="button" class="text_button">
+                    <i class="fa-solid fa-gamepad"></i> Epic Games
+                </button>
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+                <button type="button" class="text_button">
+                    <i class="fa-brands fa-playstation"></i> PlayStation
+                </button>
+            </a>
+            <a href="#" target="_blank" rel="noopener">
+                <button type="button" class="text_button">
+                    <i class="fa-brands fa-xbox"></i> Xbox
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- PATCH NOTES -->
+    <section class="section2" aria-label="Patch notes">
+        <div class="left1">
+            <div class="para">
+                <h2>PATCH NOTES <i class="fa-solid fa-arrow-right-from-bracket"></i></h2>
+            </div>
+            <div class="secbutton2">
+                <button type="button" class="pc">PC</button>
+                <button type="button" class="console">CONSOLE</button>
+            </div>
+            <div class="sec2para">
+                <h3>Patch Notes – Update 35.1</h3>
+                <p>Introducing Update 35.1: Discover all the latest features and improvements — map consistency, a new Contender System, and gunplay updates!</p>
+            </div>
+        </div>
+        <div class="right1">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/rKIzkoSZcko"
+                    title="Patch Report #35.1 | Map Consistency, a New Contender System, and Gunplay Updates"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="section3" aria-label="News section">
+        <div>
+            <h3>NEWS <i class="fa-solid fa-arrow-right-from-bracket"></i></h3>
+        </div>
+        <div class="listnews">
+            <ul>
+                <li class="news-card">
+                    <div class="li1"><img src="news1.jpg" alt="PUBG 2025 Roadmap news"></div>
+                    <div class="li2">
+                        <button type="button" class="pc">PC</button>
+                        <button type="button" class="console">CONSOLE</button>
+                        <button type="button" class="esports">ESPORTS</button>
+                    </div>
+                    <div class="li3">
+                        <h4>PUBG: BATTLEGROUNDS 2025 Roadmap</h4>
+                    </div>
+                    <div class="li4">
+                        <p class="announcement">ANNOUNCEMENT</p>
+                        <p class="date">2025.03.18</p>
+                    </div>
+                </li>
+                <li class="news-card">
+                    <div class="li1"><img src="news2.jpg" alt="April Store Update 2025"></div>
+                    <div class="li2">
+                        <button type="button" class="pc">PC</button>
+                        <button type="button" class="console">CONSOLE</button>
+                    </div>
+                    <div class="li3">
+                        <h4>April Store Update 2025</h4>
+                        <p>Welcome to the fourth Store Update of 2025!</p>
+                    </div>
+                    <div class="li4">
+                        <p class="announcement">ANNOUNCEMENT</p>
+                        <p class="date">2025.04.08</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section4" aria-label="Events section">
+        <div>
+            <h3>EVENTS <i class="fa-solid fa-arrow-right-from-bracket"></i></h3>
+        </div>
+        <div class="eventsnews">
+            <ul>
+                <li class="news-card">
+                    <div class="li1"><img src="event1.jpg" alt="Weekend Drops for May event"></div>
+                    <div class="li2">
+                        <button type="button" class="pc">PC</button>
+                        <button type="button" class="console">CONSOLE</button>
+                    </div>
+                    <div class="li3">
+                        <h4 style="color:#fff">Weekend Drops for May</h4>
+                    </div>
+                    <div class="li4">
+                        <p class="announcement">EVENT</p>
+                        <p class="date">2025.05.02 – 2025.05.05 (IST)</p>
+                    </div>
+                </li>
+                <li class="news-card">
+                    <div class="li1"><img src="eventimg2.jpg" alt="PUBG May event 2"></div>
+                    <div class="li2">
+                        <button type="button" class="pc">PC</button>
+                        <button type="button" class="console">CONSOLE</button>
+                    </div>
+                    <div class="li3">
+                        <h4 style="color:#fff">Weekend Drops – Week 2</h4>
+                    </div>
+                    <div class="li4">
+                        <p class="announcement">EVENT</p>
+                        <p class="date">2025.05.09 – 2025.05.12 (IST)</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="yellow" aria-label="Shop section">
+        <div class="yellowleft">
+            <h2>SHOP</h2>
+            <p>Shop for PUBG merchandise with<br>various apparel, accessories, and more!</p>
+            <a href="#" class="shop-btn">VISIT SHOP</a>
+        </div>
+        <div class="yellow-img-wrap">
+            <img src="yellow1.webp" alt="PUBG Shop merchandise">
+        </div>
+    </section>
+
+    <!-- COMMUNITY HEADING -->
+    <section class="section5" aria-label="Community section">
+        <div class="headsec5">
+            <h3>
+                <span>COMMUNITY</span>
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </h3>
+        </div>
+    </section>
+
+    <!-- COMMUNITY FEED ROW 1 -->
+    <section class="section6" aria-label="Community feed row 1">
+        <article class="container">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg"><img src="no-image.svg" alt="Tweet image placeholder"></div>
+            <div class="sec5foot">
+                <p>Bring the buzz. Sting the weak. Bee the Baddie they can't escape.<br>
+                *Available in the in-game Store now on PC. Coming to Console May 22.</p>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;2 days ago</p>
+        </article>
+
+        <article class="container2">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg"><img src="no-image.svg" alt="Tweet image placeholder"></div>
+            <div class="sec5foot">
+                <p>Anyone else feel our pain? Tag that one friend who's always late&nbsp;<i class="fa-solid fa-face-smile"></i></p>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;3 days ago</p>
+        </article>
+
+        <article class="container2">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg articleimg"><img src="no-image.svg" alt="Tweet image"></div>
+            <div class="sec5foot">
+                <p>Community clip contest, G-Coin giveaways and patch review, we're live for Beyond the Battlegrounds!</p>
+                <a href="https://t.co/Gr3bQnXMGh" target="_blank" rel="noopener">📺 https://t.co/Gr3bQnXMGh</a>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;5 days ago</p>
+        </article>
+
+        <article class="container2">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg"><img src="no-image.svg" alt="Tweet image placeholder"></div>
+            <div class="sec5foot">
+                <p>Update 35.2 is now live on PC along with the new Vehicle Camo Netting on Erangel and Miramar.<br>🔍 How many vehicles do you spot?</p>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;3 days ago</p>
+        </article>
+    </section>
+
+    <!-- COMMUNITY FEED ROW 2 -->
+    <section class="section6" id="section6" aria-label="Community feed row 2">
+        <article class="container">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg articleimg"><img src="no-image.svg" alt="Tweet image"></div>
+            <div class="sec5foot">
+                <p>The ACE32 falls to sinister powers and unleashes a demonic kill effect.<br>Demon's Touch available May 14 (PC) &amp; May 22 (Console).</p>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;1 week ago</p>
+        </article>
+
+        <article class="container">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg articleimg"><img src="no-image.svg" alt="Tweet image"></div>
+            <div class="sec5foot">
+                <p>Community clip contest, G-coin giveaways and patch review — we're live for Beyond the Battlegrounds!</p>
+                <a href="https://t.co/Gr3bQnXMGh" target="_blank" rel="noopener">📺 https://t.co/Gr3bQnXMGh</a>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;2 days ago</p>
+        </article>
+
+        <article class="container">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg"><img src="no-image.svg" alt="Tweet image"></div>
+            <div class="sec5foot">
+                <p>Bring the buzz. Sting the weak. Bee the Baddie they can't escape.<br>*Available in-game Store on PC. Coming to Console May 22.</p>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;2 days ago</p>
+        </article>
+
+        <article class="container">
+            <div class="head">
+                <div class="lefthead">
+                    <a href="https://twitter.com/PUBG" target="_blank" rel="noopener noreferrer">
+                        <span class="pubgbattle">PUBG: BATTLEGROUNDS</span>
+                        <span>@PUBG</span>
+                    </a>
+                </div>
+                <div class="righthead"><a href="https://twitter.com/PUBG" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></div>
+            </div>
+            <div class="noimg"><img src="no-image.svg" alt="Tweet image"></div>
+            <div class="sec5foot">
+                <p>PUBG Director Kim Taehyun responds to community comments on the 2025 Roadmap — gunplay, UGC, UE5, and more.</p>
+                <a href="https://t.co/q8jf6LcJxs" target="_blank" rel="noopener">👉 https://t.co/q8jf6LcJxs</a>
+            </div>
+            <p class="timmer"><i class="fa-regular fa-clock"></i>&nbsp;2 days ago</p>
+        </article>
+    </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer id="app_footer" class="last_footer">
+    <div class="inner">
+        <div class="social">
+            <a href="https://facebook.com" id="facebook" class="icon" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://twitter.com/PUBG" id="twitter" class="icon" target="_blank" rel="noopener" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/@AMDSVloggerboys" id="youtube" class="icon" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/aman_._kr/" id="instagram" class="icon" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://discord.com" id="discord" class="icon" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="https://tiktok.com" id="titok" class="icon" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://reddit.com/r/PUBATTLEGROUNDS" id="alien" class="icon" target="_blank" rel="noopener" aria-label="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
+            <a href="https://www.linkedin.com/in/aman-kumar-a14016324" id="linkedIn" class="icon" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.naukri.com/code360/profile/Conquerx" id="Naukri" class="icon" target="_blank" rel="noopener" aria-label="Naukri Code360"><i class="fa-solid fa-n"></i></a>
+        </div>
+
+        <div class="logo">
+            <img src="pubg karfton.webp" alt="KRAFTON Logo">
+        </div>
+
+        <span class="footer_link">
+            <span class="footer_link_wrap"><a href="#">PRIVACY POLICY</a><span class="footer_link_bar">|</span></span>
+            <span class="footer_link_wrap"><a href="#">TERMS OF SERVICE</a><span class="footer_link_bar">|</span></span>
+            <span class="footer_link_wrap"><a href="#">RULES OF CONDUCT</a><span class="footer_link_bar">|</span></span>
+            <span class="footer_link_wrap"><a href="#">CONTENT CREATION GUIDE</a><span class="footer_link_bar">|</span></span>
+            <span class="footer_link_wrap"><a href="#">COOKIE PREFERENCES</a></span>
+        </span>
+
+        <div class="copy_right">
+            <p>&copy; 2025 KRAFTON, INC. PUBG IS A REGISTERED TRADEMARK OR SERVICE MARK OF KRAFTON, INC.</p>
+        </div>
+
+        <div class="time_zone">
+            <div class="UTC">
+                <span class="UTC_time" id="utcClock">UTC —</span>
+            </div>
+            <div class="IST">
+                <span class="istclock"><i class="fa-regular fa-clock"></i></span>
+                <span class="ist">IST</span>
+                <span class="ist" id="istClock">—</span>
+            </div>
+        </div>
+
+        <div class="lastp"><p>Powered by Aman Kumar</p></div>
+    </div>
+</footer>
+
+<script>
+// ── SIDEBAR OPEN / CLOSE ──────────────────────────────────
+const hamburger    = document.getElementById('hamburger');
+const sidebarNav   = document.getElementById('sidebarNav');
+const backdrop     = document.getElementById('sidebarBackdrop');
+const closeSidebar = document.getElementById('closeNav');
+
+function openSidebar() {
+    sidebarNav.classList.add('open');
+    backdrop.classList.add('show');
+    document.body.style.overflow = 'hidden'; // prevent scroll behind sidebar
+}
+function hideSidebar() {
+    sidebarNav.classList.remove('open');
+    backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', openSidebar);
+closeSidebar.addEventListener('click', hideSidebar);
+backdrop.addEventListener('click', hideSidebar);
+
+// Close with Escape key
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSidebar(); });
+
+// ── SIDEBAR SUB-MENU ACCORDION ────────────────────────────
+function toggleSidebarSub(btn) {
+    const item = btn.closest('.sidebar-item');
+    const sub  = item.querySelector('.sidebar-sub');
+    const arrow = btn.querySelector('.sidebar-arrow');
+    const isOpen = item.classList.contains('active');
+
+    // Close all open items
+    document.querySelectorAll('.sidebar-item.active').forEach(el => {
+        el.classList.remove('active');
+        el.querySelector('.sidebar-sub').style.maxHeight = '0';
+        const a = el.querySelector('.sidebar-arrow');
+        if (a) a.style.transform = 'rotate(0deg)';
+    });
+
+    // Open clicked item (if it wasn't open)
+    if (!isOpen) {
+        item.classList.add('active');
+        sub.style.maxHeight = sub.scrollHeight + 'px';
+        if (arrow) arrow.style.transform = 'rotate(180deg)';
+    }
+}
+
+// ── LIVE CLOCK ────────────────────────────────────────────
+function updateClock() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    const fmt = d =>
+        `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ` +
+        `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    const utcDate = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
+    const istDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    document.getElementById('utcClock').textContent = 'UTC ' + fmt(utcDate);
+    document.getElementById('istClock').textContent = fmt(istDate);
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ── PC / CONSOLE TAB TOGGLE ───────────────────────────────
+const pcBtn  = document.querySelector('.secbutton2 .pc');
+const conBtn = document.querySelector('.secbutton2 .console');
+if (pcBtn && conBtn) {
+    pcBtn.addEventListener('click', () => {
+        pcBtn.style.borderColor  = '#f3b200'; pcBtn.style.color  = '#f3b200';
+        conBtn.style.borderColor = '#706d6d'; conBtn.style.color = '#706d6d';
+    });
+    conBtn.addEventListener('click', () => {
+        conBtn.style.borderColor = '#f3b200'; conBtn.style.color = '#f3b200';
+        pcBtn.style.borderColor  = '#706d6d'; pcBtn.style.color  = '#706d6d';
+    });
+}
+
+// ── SCROLL REVEAL ENGINE ──────────────────────────────────
+// Generic scroll-reveal for any element with .sr class
+const srEls = document.querySelectorAll('.sr');
+const srObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            srObserver.unobserve(e.target); // fire once
+        }
+    });
+}, { threshold: 0.12 });
+srEls.forEach(el => srObserver.observe(el));
+
+// ── STAGGERED CARD REVEAL ─────────────────────────────────
+// News, Event and Community cards — staggered fade-up
+const allCards = document.querySelectorAll('.news-card, .container, .container2');
+const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.style.opacity   = '1';
+            e.target.style.transform = 'translateY(0)';
+            cardObserver.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.08 });
+
+allCards.forEach((c, i) => {
+    c.style.opacity    = '0';
+    c.style.transform  = 'translateY(28px)';
+    c.style.transition = `opacity .55s ${i * 0.08}s cubic-bezier(0.22,1,0.36,1),
+                          transform .55s ${i * 0.08}s cubic-bezier(0.22,1,0.36,1)`;
+    cardObserver.observe(c);
+});
+
+// ── SECTION IN-VIEW TRIGGERS ──────────────────────────────
+// Yellow, Patch Notes sections animate when they enter viewport
+const inViewSections = document.querySelectorAll('.yellow, .section2');
+const inViewObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            inViewObserver.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.15 });
+inViewSections.forEach(s => inViewObserver.observe(s));
+
+// ── SECTION HEADINGS GOLDEN BAR ───────────────────────────
+const sectionHeadings = document.querySelectorAll('.section3 h3, .section4 h3, .headsec5 h3');
+const headingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('sr-heading-visible');
+            headingObserver.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.3 });
+sectionHeadings.forEach(h => headingObserver.observe(h));
+
+// ── HAMBURGER → X MORPH ───────────────────────────────────
+hamburger.addEventListener('click', () => hamburger.classList.add('is-open'));
+closeSidebar.addEventListener('click', () => hamburger.classList.remove('is-open'));
+backdrop.addEventListener('click', () => hamburger.classList.remove('is-open'));
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hamburger.classList.remove('is-open');
+});
+
+// ── HERO PARALLAX ─────────────────────────────────────────
+const heroBg = document.querySelector('.hero-bg');
+if (heroBg) {
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        heroBg.style.transform = `translateY(${scrollY * 0.3}px) scale(1.05)`;
+    }, { passive: true });
+}
+
+// ── COUNTER ANIMATION (footer clock area) ─────────────────
+// Animates numeric text on first scroll into view
+function animateCounter(el, target, duration = 1200) {
+    const start = performance.now();
+    const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(ease * target);
+        if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+// ── CURSOR GLOW TRAIL ON HERO ─────────────────────────────
+const heroSection = document.querySelector('.inner');
+if (heroSection) {
+    heroSection.addEventListener('mousemove', (e) => {
+        const dot = document.createElement('div');
+        dot.style.cssText = `
+            position:fixed; pointer-events:none; z-index:9999;
+            width:6px; height:6px; border-radius:50%;
+            background:rgba(243,178,0,0.7);
+            left:${e.clientX - 3}px; top:${e.clientY - 3}px;
+            transition: opacity .6s ease, transform .6s ease;
+        `;
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => {
+            dot.style.opacity   = '0';
+            dot.style.transform = 'scale(3)';
+        });
+        setTimeout(() => dot.remove(), 650);
+    });
+}
+
+// ── SCROLL PROGRESS BAR ───────────────────────────────────
+const progressBar = document.createElement('div');
+progressBar.style.cssText = `
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,#f3b200,#ffa500);
+    z-index:9999; transition:width .1s linear;
+    box-shadow: 0 0 8px rgba(243,178,0,0.6);
+`;
+document.body.appendChild(progressBar);
+window.addEventListener('scroll', () => {
+    const scrolled  = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    progressBar.style.width = `${(scrolled / maxScroll) * 100}%`;
+}, { passive: true });
+</script>
+</body>
+</html>

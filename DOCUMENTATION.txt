@@ -1,0 +1,422 @@
+================================================================================
+        PUBG BATTLEGROUNDS — WEBSITE CLONE
+        PROJECT DOCUMENTATION
+================================================================================
+
+Document Title   : PUBG Battlegrounds Website Clone — Technical Documentation
+Version          : 1.0.0
+Author           : Aman Kumar
+Date Created     : May 2026
+Last Updated     : May 27, 2026
+Status           : Complete
+--------------------------------------------------------------------------------
+
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+  1.  Project Overview
+  2.  Project Objectives
+  3.  Technology Stack
+  4.  Project Structure
+  5.  File Descriptions
+  6.  Features & Functionality
+  7.  Responsive Design (Breakpoints)
+  8.  Animation System
+  9.  UI Components
+  10. Color Palette & Design System
+  11. Typography
+  12. Browser Compatibility
+  13. Known Limitations
+  14. Future Enhancements
+  15. Credits & References
+
+
+================================================================================
+1. PROJECT OVERVIEW
+================================================================================
+
+  This project is a front-end clone of the official PUBG: BATTLEGROUNDS website
+  (pubg.com). It is developed as a learning exercise to demonstrate proficiency
+  in HTML5, CSS3, and Vanilla JavaScript.
+
+  The website replicates the core visual structure and interactive behaviour of
+  the official site, including a sticky navigation header, hero section, news &
+  events feed, community section, shop banner, and footer — all fully responsive
+  across desktop, tablet, and mobile viewports.
+
+  The project covers real-world web development practices including:
+    - CSS Grid and Flexbox for complex layouts
+    - CSS custom animations and keyframes
+    - JavaScript Intersection Observer API for scroll-triggered animations
+    - Responsive design with multiple media query breakpoints
+    - Accessibility-aware semantic HTML structure
+
+
+================================================================================
+2. PROJECT OBJECTIVES
+================================================================================
+
+  - Replicate the visual design and layout of the PUBG Battlegrounds website
+  - Practice advanced CSS layout techniques (Grid, Flexbox)
+  - Implement a fully responsive design for all screen sizes (320px – 1440px+)
+  - Build interactive UI components using Vanilla JavaScript only
+  - Apply a professional animation system with scroll-reveal and micro-animations
+  - Develop a sidebar navigation with accordion sub-menus
+  - Create a live real-time clock in the footer timezone section
+  - Demonstrate clean, maintainable, and well-commented CSS architecture
+
+
+================================================================================
+3. TECHNOLOGY STACK
+================================================================================
+
+  Language        : HTML5, CSS3, JavaScript (ES6+)
+  Styling         : Vanilla CSS (no frameworks)
+  Scripting       : Vanilla JavaScript (no libraries/frameworks)
+  Icons           : Font Awesome 6 (CDN)
+  Fonts           : System UI / Segoe UI (web-safe stack)
+  Version Control : Git (recommended)
+  Editor          : Visual Studio Code (recommended)
+
+  External CDN Dependencies:
+    - Font Awesome 6.x  →  https://cdnjs.cloudflare.com/ajax/libs/font-awesome/
+
+
+================================================================================
+4. PROJECT STRUCTURE
+================================================================================
+
+  pubg clone/
+  │
+  ├── index.html            — Main HTML document (single-page layout)
+  ├── Style.css             — Master stylesheet (all styles & breakpoints)
+  ├── DOCUMENTATION.txt     — This file — project documentation
+  │
+  └── images/               — All image assets used in the project
+        ├── pubg.png             Logo — header & footer
+        ├── bgmi.avif            Hero background image
+        ├── anniversary.jpg      News card — anniversary roadmap
+        ├── chicken.webp         News card — chicken dinner
+        ├── community1.jpg       Community feed card 1
+        ├── community2.jpg       Community feed card 2
+        ├── community3.jpg       Community feed card 3
+        ├── community4.jpg       Community feed card 4
+        ├── pubgcharacter.png    Shop section — character image
+        └── [additional assets as applicable]
+
+
+================================================================================
+5. FILE DESCRIPTIONS
+================================================================================
+
+  index.html
+  ----------
+  The single HTML file containing the full page structure. It is divided into
+  the following semantic sections:
+
+    <header>      — Sticky top header with logo, language selector, login,
+                    and PLAY NOW button
+    <nav>         — Secondary navigation bar with dropdown menus
+    <aside>       — Slide-in sidebar navigation with accordion sub-menus
+    <section.inner>     — Hero / banner section with background image
+    <section.section2>  — Patch Notes section (text + video embed)
+    <section.section3>  — Latest News section (card grid)
+    <section.section4>  — Events section (card grid)
+    <section.section5>  — Community heading
+    <section.section6>  — Community feed (tweet-style card grid)
+    <section.yellow>    — Shop / promotional banner section
+    <footer>            — Site footer with links, social icons, timezone clock
+
+  Style.css
+  ---------
+  The master stylesheet is structured in the following order:
+
+    1. CSS Reset & Base Styles
+    2. Animation System (keyframes, scroll-reveal classes, component animations)
+    3. Top Header
+    4. Secondary Navigation (dropdown menus)
+    5. Sidebar Navigation
+    6. Hero / Banner Section
+    7. Patch Notes Section
+    8. News Section
+    9. Events Section
+    10. Community Heading & Feed
+    11. Shop / Yellow Section
+    12. Footer
+    13. Responsive Breakpoints (1400px → 360px)
+
+
+================================================================================
+6. FEATURES & FUNCTIONALITY
+================================================================================
+
+  6.1  STICKY HEADER
+       - Remains fixed at the top of the viewport while scrolling
+       - Contains: hamburger menu (mobile), centred PUBG logo, language
+         selector with custom dropdown arrow, Login link, and PLAY NOW button
+       - PLAY NOW button is flush to the right edge at all viewport sizes
+
+  6.2  SECONDARY NAVIGATION BAR
+       - Contains all main site categories (NEWS, ESPORTS, COMMUNITY, SUPPORT)
+       - Each item has a hover-triggered dropdown submenu
+       - Hidden on viewports below 900px (replaced by sidebar)
+
+  6.3  SIDEBAR NAVIGATION (MOBILE)
+       - Slides in from the left when hamburger is clicked
+       - Contains accordion sub-menus that expand/collapse on click
+       - Closes on: close button click, backdrop click, Escape key press
+       - Hamburger icon morphs into an × when sidebar is open
+
+  6.4  HERO SECTION
+       - Full-viewport background image with overlay gradient
+       - Animated headline and subtitle (CSS fadeUp animation)
+       - Two CTA buttons: PLAY FREE and WATCH TRAILER
+       - Subtle parallax scroll effect on the background image
+       - Golden cursor trail effect on mouse movement
+
+  6.5  PATCH NOTES SECTION
+       - Two-column layout: text description (left) + embedded video (right)
+       - Slide-in animation triggered on scroll into view
+
+  6.6  NEWS & EVENTS SECTIONS
+       - Responsive card grid (2 columns desktop, 2 columns mobile)
+       - Each card shows: thumbnail image, category tags, title, date
+       - Staggered fade-up reveal animation on scroll
+
+  6.7  COMMUNITY SECTION
+       - 4-column grid of tweet-style cards on desktop
+       - 2-column grid on tablet and mobile
+       - Each card shows: avatar, username, post text, timestamp
+       - Premium hover effect: lift, scale, golden glow ring, inner shimmer
+       - Tap/active animation for touch devices
+
+  6.8  SHOP / YELLOW SECTION
+       - Promotional banner with golden gradient background
+       - Stacked column layout (text centred above image) at all sizes
+       - Text elements animate in sequentially on scroll (h2 → p → button)
+       - Character image rises up on section entry
+
+  6.9  FOOTER
+       - PUBG logo, social media icons (Twitter, Facebook, YouTube, Discord)
+       - Footer navigation links with separator bars
+       - Timezone clock bar showing UTC and IST in real-time (updates every sec)
+       - Copyright notice
+
+  6.10 SCROLL PROGRESS BAR
+       - Amber gradient bar fixed at the very top of the page
+       - Fills from left to right as the user scrolls down
+
+  6.11 LIVE CLOCK
+       - JavaScript setInterval updates UTC and IST clocks every second
+       - Format: YYYY.MM.DD HH:MM:SS
+
+
+================================================================================
+7. RESPONSIVE DESIGN (BREAKPOINTS)
+================================================================================
+
+  The stylesheet uses a mobile-first-compatible multi-breakpoint system.
+  All breakpoints are defined as max-width media queries (except the 1400px+
+  widescreen rule which uses min-width).
+
+  ┌──────────────────────┬────────────────────────────────────────────────────┐
+  │  Breakpoint          │  Target Devices / Changes                          │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │  min-width: 1400px   │  Large widescreen — wider padding, 4-col community │
+  │  max-width: 1200px   │  Standard desktop — 4-col community grid           │
+  │  max-width: 1024px   │  Small desktop / landscape tablet — yellow centred │
+  │  max-width:  900px   │  Tablet landscape — nav hidden, sidebar shown      │
+  │  max-width:  768px   │  Tablet portrait — header compact, yellow stacked  │
+  │  max-width:  600px   │  Large phone — 2-col news/events/community         │
+  │  max-width:  425px   │  Mobile (320–425px) — all sections compact         │
+  │  max-width:  360px   │  Small phone — ultra-compact yellow, tiny header   │
+  └──────────────────────┴────────────────────────────────────────────────────┘
+
+
+================================================================================
+8. ANIMATION SYSTEM
+================================================================================
+
+  All animations are defined at the top of Style.css under the
+  "ANIMATION SYSTEM — KEYFRAMES" section.
+
+  8.1  CSS KEYFRAME ANIMATIONS
+
+    fadeUp        — Elements rise from below (hero text, buttons)
+    fadeIn        — Simple opacity transition
+    slideInLeft   — Enter from left (patch notes text)
+    slideInRight  — Enter from right (patch notes video)
+    scaleIn       — Scale up from slightly smaller
+    float         — Gentle looping up-down movement (logos)
+    glowPulse     — Amber box-shadow pulsing glow (PLAY NOW button)
+    shimmerSweep  — Light sweep across PLAY NOW button (continuous)
+    headerDrop    — Header slides down from above on page load
+    sidebarItemIn — Sidebar links slide in left with stagger delay
+    iconPop       — Social icon bouncy spring on hover
+    navUnderline  — Golden underline scales in on nav hover
+
+  8.2  SCROLL-REVEAL SYSTEM (JavaScript — IntersectionObserver)
+
+    .sr           — Base hidden class (opacity: 0)
+    .sr-up        — Slides up on reveal
+    .sr-left      — Slides from left on reveal
+    .sr-right     — Slides from right on reveal
+    .sr-scale     — Scales in on reveal
+    .sr.visible   — Applied by JS when element enters viewport
+    .sr-group     — Applies stagger delay to nth-child elements (up to 8)
+
+  8.3  IN-VIEW SECTION TRIGGERS
+
+    .in-view      — Added to .yellow and .section2 when scrolled into view,
+                    triggering cascaded child animations via CSS selectors
+
+  8.4  SPECIAL EFFECTS
+
+    Cursor Trail      — Golden dots bloom and fade on hero mouse movement
+    Scroll Progress   — Amber gradient bar fills as page is scrolled
+    Hero Parallax     — Background image moves at 30% of scroll speed
+    Heading Bar       — 48px golden bar scales in above NEWS/EVENTS/COMMUNITY
+    Hamburger → X     — Hamburger spans rotate/fade to form × on sidebar open
+
+
+================================================================================
+9. UI COMPONENTS
+================================================================================
+
+  Component           Selector(s)                    Description
+  ──────────────────  ─────────────────────────────  ───────────────────────────
+  Top Header          .first                         Sticky flex header
+  Logo                .mid                           Absolutely centred logo
+  Language Selector   .global / .custom-select-arrow Custom dropdown with SVG
+  Login Link          .login                         Icon + text link
+  Play Now Button     .playnow                       CTA with shimmer effect
+  Hamburger           .hamburger                     3-bar → X morph button
+  Sidebar             .sidebar-nav                   Slide-in overlay nav
+  Sidebar Backdrop    #sidebarBackdrop               Dimmed overlay
+  Secondary Nav       .second / .nav-item            Dropdown navigation bar
+  Hero Banner         .inner / .hero-bg              Full-viewport hero
+  News Card           .news-card / .li1–.li4         Image + tags + title card
+  Community Card      .container / .container2       Tweet-style card with hover
+  Shop Section        .yellow / .yellowleft          Promo banner with character
+  Footer              footer.last_footer             Links, socials, clock
+
+
+================================================================================
+10. COLOR PALETTE & DESIGN SYSTEM
+================================================================================
+
+  Primary Gold        #f3b200     — Main brand accent (buttons, icons, borders)
+  Gold Hover          #ffa500     — Hover state for primary gold elements
+  Dark Gold Gradient  #e07b00     — Gradient end for yellow section background
+  Background Dark     #111111     — Main page background
+  Background Mid      #161616     — Alternate section background
+  Background Black    #000000     — Header background
+  Text White          #ffffff     — Primary text colour
+  Text Muted          rgba(255,255,255,0.85) — Secondary text / subtitles
+  Text Dark           #1a0d00     — Text on yellow/gold backgrounds
+  Card Background     #ffffff     — Community card background
+  Shadow              rgba(0,0,0,0.45) — Card hover shadow
+
+
+================================================================================
+11. TYPOGRAPHY
+================================================================================
+
+  Font Stack    : 'Segoe UI', system-ui, -apple-system, sans-serif
+  Heading Font  : Georgia, serif (section headings: NEWS, EVENTS, COMMUNITY)
+  Base Size     : 16px (1rem)
+  Scale         : CSS clamp() used throughout for fluid type scaling
+
+  Fluid type examples:
+    Hero h1            : clamp(2.2rem, 6vw, 5rem)
+    Section heading h3 : clamp(1.6rem, 3vw, 2.4rem)
+    News card title    : clamp(0.95rem, 1.5vw, 1.1rem)
+    Yellow h2          : clamp(2rem, 5vw, 3.8rem)
+
+
+================================================================================
+12. BROWSER COMPATIBILITY
+================================================================================
+
+  Tested & Supported:
+    - Google Chrome   (v110+)     ✔
+    - Mozilla Firefox (v110+)     ✔
+    - Microsoft Edge  (v110+)     ✔
+    - Safari          (v15+)      ✔ (with vendor prefix fallbacks)
+
+  Features Used (modern browser required):
+    - CSS Grid                    (IE not supported)
+    - CSS Custom Properties       (IE not supported)
+    - IntersectionObserver API    (IE not supported)
+    - CSS clamp()                 (IE not supported)
+    - backdrop-filter             (partial support on Firefox)
+    - CSS animation / @keyframes  (all modern browsers)
+
+
+================================================================================
+13. KNOWN LIMITATIONS
+================================================================================
+
+  - The project is a visual/UI clone only. No backend, authentication,
+    or real data integration is implemented.
+  - The embedded video in the Patch Notes section uses a placeholder
+    YouTube iframe; actual video content requires a valid video ID.
+  - The language selector is visual only — no actual language switching
+    functionality is implemented.
+  - The Login button does not navigate to any authentication flow.
+  - The VISIT SHOP button links to an external shop URL placeholder only.
+  - backdrop-filter (glassmorphism effects) may not render on older Firefox
+    versions without enabling the layout.css.backdrop-filter.enabled flag.
+
+
+================================================================================
+14. FUTURE ENHANCEMENTS
+================================================================================
+
+  - Integrate a real CMS or JSON data feed for dynamic news & events content
+  - Add dark/light theme toggle
+  - Implement full multilingual support (i18n) for the language selector
+  - Add a working search bar with live filtering of news cards
+  - Create individual detail pages for news articles (multi-page routing)
+  - Integrate GSAP or Framer Motion for more advanced scroll animations
+  - Add a cookie consent banner for GDPR compliance
+  - Implement PWA (Progressive Web App) support with offline caching
+  - Add keyboard navigation and ARIA roles for full accessibility compliance
+  - Integrate real social media feed via Twitter/X API for community section
+
+
+================================================================================
+15. CREDITS & REFERENCES
+================================================================================
+
+  Original Website   : https://www.pubg.com
+  Brand & Assets     : PUBG Corporation / Krafton Inc.
+                       (used for educational purposes only — not for
+                        commercial use or redistribution)
+
+  Icon Library       : Font Awesome (https://fontawesome.com)
+                       License: Font Awesome Free License
+
+  Development Tools  :
+    - Visual Studio Code        (https://code.visualstudio.com)
+    - Google Chrome DevTools    (Responsive design testing)
+    - CSS Tricks                (https://css-tricks.com) — reference
+    - MDN Web Docs              (https://developer.mozilla.org) — reference
+
+  Learning Resources :
+    - MDN Web Docs — CSS Grid, Flexbox, Intersection Observer API
+    - CSS Tricks — Complete Guide to Grid / Flexbox
+    - web.dev — Performance & Animation Best Practices
+
+  Disclaimer:
+    This project is created solely for educational and portfolio purposes.
+    All PUBG-related trademarks, logos, and imagery are the property of
+    Krafton Inc. This project is not affiliated with, endorsed by, or
+    connected to Krafton Inc. in any way.
+
+
+================================================================================
+                        END OF DOCUMENTATION
+================================================================================
